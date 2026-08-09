@@ -12,15 +12,17 @@ import { MyProfilePage } from './pages/MyProfilePage';
 import { AdminDashboard } from './pages/AdminDashboard';
 import { PublicArtworkPage } from './pages/PublicArtworkPage';
 import { PublicGalleryPage } from './pages/PublicGalleryPage';
+import { Gallery360Page } from './pages/Gallery360Page';
 import { Artwork } from './types';
 import { fetchArtworkById, fetchApprovedArtworks, subscribeToApprovedArtworks, DEFAULT_CATEGORIES } from './lib/artworks';
 
-type ActiveView = 'home' | 'artworks' | 'artwork_detail' | 'profile' | 'admin';
+type ActiveView = 'home' | 'artworks' | 'artwork_detail' | 'profile' | 'admin' | 'gallery360';
 
 function MainApp() {
   const [activeView, setActiveView] = useState<ActiveView>('home');
   const [selectedArtwork, setSelectedArtwork] = useState<Artwork | null>(null);
   const [publicArtworkId, setPublicArtworkId] = useState<string>('');
+  const [gallery360ArtworkId, setGallery360ArtworkId] = useState<string>('');
   const [selectedCategory, setSelectedCategory] = useState<string>('الكل');
 
   // Dynamic Hero Stats
@@ -50,7 +52,14 @@ function MainApp() {
     const syncRouteFromLocation = () => {
       const path = window.location.pathname;
 
-      if (path.startsWith('/art/') || path.startsWith('/artwork/')) {
+      if (path.startsWith('/360')) {
+        const id = path.replace(/^\/360\/(art|artwork)\//, '').replace(/^\/360\/?/, '');
+        const searchParams = new URLSearchParams(window.location.search);
+        const queryId = searchParams.get('artwork') || searchParams.get('id');
+        setGallery360ArtworkId(queryId || id || '');
+        setActiveView('gallery360');
+        setSelectedArtwork(null);
+      } else if (path.startsWith('/art/') || path.startsWith('/artwork/')) {
         const id = path.replace(/^\/(art|artwork)\//, '');
         if (id) {
           setPublicArtworkId(id);
@@ -246,6 +255,14 @@ function MainApp() {
 
         {activeView === 'admin' && (
           <AdminDashboard onSelectArtwork={handleSelectArtwork} />
+        )}
+
+        {activeView === 'gallery360' && (
+          <Gallery360Page
+            artworkId={gallery360ArtworkId}
+            onNavigateHome={handleNavigateHome}
+            onNavigateGallery={handleNavigateGallery}
+          />
         )}
       </main>
 

@@ -21,13 +21,16 @@ import {
   PhoneCall,
   Check,
   ChevronLeft,
-  Crown
+  Crown,
+  Globe,
+  Camera,
+  Heart
 } from 'lucide-react';
 
 interface NavbarProps {
   onOpenSearch?: () => void;
-  activeView: 'home' | 'artworks' | 'artwork_detail' | 'profile' | 'admin';
-  setActiveView: (view: 'home' | 'artworks' | 'artwork_detail' | 'profile' | 'admin') => void;
+  activeView: 'home' | 'artworks' | 'artwork_detail' | 'profile' | 'admin' | 'gallery360';
+  setActiveView: (view: 'home' | 'artworks' | 'artwork_detail' | 'profile' | 'admin' | 'gallery360') => void;
   onSelectCategory?: (category: string) => void;
   selectedCategory?: string;
   onSelectArtwork?: (artId: string, fallbackNotif?: any) => void;
@@ -85,14 +88,14 @@ export const Navbar: React.FC<NavbarProps> = ({ activeView, setActiveView, onSel
             </div>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden md:flex items-center gap-2">
+            <nav className="hidden md:flex items-center gap-1 lg:gap-2">
               <button
                 onClick={() => {
                   setActiveView('home');
                   onSelectCategory?.('الكل');
                   window.history.pushState({}, '', '/');
                 }}
-                className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 ${
+                className={`px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 ${
                   activeView === 'home'
                     ? 'bg-[var(--color-primary)]/10 text-[var(--color-primary)] font-bold'
                     : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -105,56 +108,110 @@ export const Navbar: React.FC<NavbarProps> = ({ activeView, setActiveView, onSel
               <button
                 onClick={() => {
                   setActiveView('artworks');
+                  onSelectCategory?.('رسم وتلوين');
                   window.history.pushState({}, '', '/artworks');
                 }}
-                className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 ${
-                  activeView === 'artworks'
+                className={`px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 ${
+                  activeView === 'artworks' && (selectedCategory === 'رسم وتلوين' || selectedCategory === 'لوحات فنية')
                     ? 'bg-[var(--color-primary)]/10 text-[var(--color-primary)] font-bold'
                     : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                 }`}
               >
                 <Sparkles className="w-4 h-4 text-[var(--color-primary)]" />
-                الأعمال المقبولة
+                لوحات فنية
               </button>
 
-              {user && (
+              <button
+                onClick={() => {
+                  setActiveView('artworks');
+                  onSelectCategory?.('تصوير فوتوغرافي');
+                  window.history.pushState({}, '', '/artworks');
+                }}
+                className={`px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 ${
+                  activeView === 'artworks' && selectedCategory === 'تصوير فوتوغرافي'
+                    ? 'bg-[var(--color-primary)]/10 text-[var(--color-primary)] font-bold'
+                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                }`}
+              >
+                <Camera className="w-4 h-4 text-[var(--color-primary)]" />
+                تصوير فوتوغرافي
+              </button>
+
+              <button
+                onClick={() => {
+                  setActiveView('gallery360');
+                  window.history.pushState({}, '', '/360');
+                }}
+                className={`px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 shadow-xs ${
+                  activeView === 'gallery360'
+                    ? 'bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-accent)] text-white shadow-md'
+                    : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20'
+                }`}
+              >
+                <Globe className="w-4 h-4" />
+                🌐 صور 360
+              </button>
+
+              <button
+                onClick={() => {
+                  setActiveView('artworks');
+                  onSelectCategory?.('المفضلة');
+                  window.history.pushState({}, '', '/artworks');
+                }}
+                className={`px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 ${
+                  activeView === 'artworks' && selectedCategory === 'المفضلة'
+                    ? 'bg-[var(--color-primary)]/10 text-[var(--color-primary)] font-bold'
+                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                }`}
+              >
+                <Heart className="w-4 h-4 text-rose-500" />
+                المفضلة
+              </button>
+
+              {user ? (
                 <button
-                  onClick={() => setActiveView('profile')}
-                  className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 ${
+                  onClick={() => {
+                    setActiveView('profile');
+                    window.history.pushState({}, '', '/profile');
+                  }}
+                  className={`px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 ${
                     activeView === 'profile'
-                      ? 'bg-[var(--color-primary)]/10 text-[var(--color-primary)]'
+                      ? 'bg-[var(--color-primary)]/10 text-[var(--color-primary)] font-bold'
                       : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                   }`}
                 >
                   <User className="w-4 h-4" />
-                  حسابي وأعمالي
+                  حسابي
+                </button>
+              ) : (
+                <button
+                  onClick={() => setIsAuthModalOpen(true)}
+                  className="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-1.5"
+                >
+                  <User className="w-4 h-4" />
+                  حسابي
                 </button>
               )}
 
               {isStaff && (
                 <button
-                  onClick={() => setActiveView('admin')}
-                  className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 ${
+                  onClick={() => {
+                    setActiveView('admin');
+                    window.history.pushState({}, '', '/admin');
+                  }}
+                  className={`px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 ${
                     activeView === 'admin'
-                      ? 'bg-[var(--color-primary)]/10 text-[var(--color-primary)]'
+                      ? 'bg-[var(--color-primary)]/10 text-[var(--color-primary)] font-bold'
                       : 'text-amber-600 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/30'
                   }`}
                 >
                   <ShieldAlert className="w-4 h-4" />
-                  لوحة الإدارة
+                  الإدارة
                   {userProfile?.role === 'owner' && (
                     <span className="text-[10px] bg-amber-500 text-white px-1.5 py-0.5 rounded-full font-sans">المالك</span>
                   )}
                 </button>
               )}
-
-              <button
-                onClick={() => setIsContactOpen(true)}
-                className="px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-1.5"
-              >
-                <Mail className="w-4 h-4 text-[var(--color-primary)]" />
-                اتصل بنا
-              </button>
             </nav>
 
             {/* Action Buttons */}
@@ -374,29 +431,96 @@ export const Navbar: React.FC<NavbarProps> = ({ activeView, setActiveView, onSel
               </div>
 
               {/* Navigation Links in Drawer */}
-              <div className="space-y-2 pt-2 border-t border-[var(--border-card)]">
+              <div className="space-y-1.5 pt-2 border-t border-[var(--border-card)]">
                 <button
                   onClick={() => {
                     setActiveView('home');
                     onSelectCategory?.('الكل');
                     setIsSidebarOpen(false);
+                    window.history.pushState({}, '', '/');
                   }}
                   className="w-full text-right p-3 rounded-2xl bg-slate-100 dark:bg-slate-800/60 text-slate-900 dark:text-white text-xs font-bold flex items-center gap-2"
                 >
                   <Home className="w-4 h-4 text-[var(--color-primary)]" />
-                  الرئيسية والجاليري
+                  الرئيسية
                 </button>
 
-                {user && (
+                <button
+                  onClick={() => {
+                    setActiveView('artworks');
+                    onSelectCategory?.('رسم وتلوين');
+                    setIsSidebarOpen(false);
+                    window.history.pushState({}, '', '/artworks');
+                  }}
+                  className="w-full text-right p-3 rounded-2xl text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold flex items-center gap-2"
+                >
+                  <Sparkles className="w-4 h-4 text-[var(--color-primary)]" />
+                  لوحات فنية
+                </button>
+
+                <button
+                  onClick={() => {
+                    setActiveView('artworks');
+                    onSelectCategory?.('تصوير فوتوغرافي');
+                    setIsSidebarOpen(false);
+                    window.history.pushState({}, '', '/artworks');
+                  }}
+                  className="w-full text-right p-3 rounded-2xl text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold flex items-center gap-2"
+                >
+                  <Camera className="w-4 h-4 text-[var(--color-primary)]" />
+                  تصوير فوتوغرافي
+                </button>
+
+                <button
+                  onClick={() => {
+                    setActiveView('gallery360');
+                    setIsSidebarOpen(false);
+                    window.history.pushState({}, '', '/360');
+                  }}
+                  className="w-full text-right p-3 rounded-2xl bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-accent)] text-white text-xs font-bold flex items-center justify-between shadow-sm"
+                >
+                  <div className="flex items-center gap-2">
+                    <Globe className="w-4 h-4" />
+                    <span>🌐 قسم صور 360 التفاعلية</span>
+                  </div>
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+
+                <button
+                  onClick={() => {
+                    setActiveView('artworks');
+                    onSelectCategory?.('المفضلة');
+                    setIsSidebarOpen(false);
+                    window.history.pushState({}, '', '/artworks');
+                  }}
+                  className="w-full text-right p-3 rounded-2xl text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold flex items-center gap-2"
+                >
+                  <Heart className="w-4 h-4 text-rose-500" />
+                  الأعمال المفضلة
+                </button>
+
+                {user ? (
                   <button
                     onClick={() => {
                       setActiveView('profile');
                       setIsSidebarOpen(false);
+                      window.history.pushState({}, '', '/profile');
                     }}
                     className="w-full text-right p-3 rounded-2xl text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold flex items-center gap-2"
                   >
                     <User className="w-4 h-4 text-[var(--color-primary)]" />
                     حسابي وأعمالي
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => {
+                      setIsSidebarOpen(false);
+                      setIsAuthModalOpen(true);
+                    }}
+                    className="w-full text-right p-3 rounded-2xl text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold flex items-center gap-2"
+                  >
+                    <User className="w-4 h-4 text-[var(--color-primary)]" />
+                    تسجيل الدخول / حسابي
                   </button>
                 )}
 
@@ -405,6 +529,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeView, setActiveView, onSel
                     onClick={() => {
                       setActiveView('admin');
                       setIsSidebarOpen(false);
+                      window.history.pushState({}, '', '/admin');
                     }}
                     className="w-full text-right p-3 rounded-2xl text-amber-600 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/30 text-xs font-bold flex items-center gap-2"
                   >

@@ -267,7 +267,7 @@ function MainApp() {
       </main>
 
       {/* Footer */}
-      <Footer />
+      {activeView !== 'gallery360' && <Footer />}
 
       {/* Modals & Overlays */}
       <UploadModal onSuccess={() => setActiveView('profile')} />

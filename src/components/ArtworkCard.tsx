@@ -93,7 +93,7 @@ export const ArtworkCard: React.FC<ArtworkCardProps> = ({ artwork, onClick, show
 
         <ArtworkFrame
           src={thumbnailUrl}
-          alt={artwork.title}
+          alt={`${artwork.title} - ${getArtistPrefix(artwork.category)} ${artwork.artistName}`}
           frameStyle={artwork.frameStyle || 'none'}
           filterStyle={artwork.filterStyle || 'normal'}
           rotation={artwork.rotation || 0}

@@ -292,7 +292,7 @@ export const PublicGalleryPage: React.FC<PublicGalleryPageProps> = ({
                   <div className="aspect-[4/3] relative overflow-hidden bg-slate-900/5 dark:bg-slate-900/50">
                     <img
                       src={getOptimizedImageUrl(art.imageUrl, 600)}
-                      alt={art.title}
+                      alt={`${art.title} - ${art.artistName} - ${art.category}`}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       loading="lazy"
                     />

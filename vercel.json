@@ -1,7 +1,9 @@
 {
   "rewrites": [
-    { "source": "/sitemap.xml", "destination": "/api/index" },
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
     { "source": "/robots.txt", "destination": "/api/index" },
+    { "source": "/art/:id", "destination": "/api/art?id=:id" },
+    { "source": "/artwork/:id", "destination": "/api/art?id=:id" },
     { "source": "/api/(.*)", "destination": "/api/index" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]

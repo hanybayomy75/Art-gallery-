@@ -19,6 +19,10 @@ export const Footer: React.FC = () => {
           منصة الفنانين والمصورين العرب لنشر وتوثيق أروع اللوحات، الرسم الرقمي، الصور الفوتوغرافية، والفنون التشكيلية المعاصرة.
         </p>
 
+        <p className="text-[11px] font-semibold text-slate-500">
+          Rahma Hany Art Gallery · رحمه هاني ارت جاليري
+        </p>
+
         <div className="flex items-center justify-center gap-3">
           <button
             onClick={() => setIsContactOpen(true)}

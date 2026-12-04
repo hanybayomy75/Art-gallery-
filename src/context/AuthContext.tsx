@@ -2,6 +2,8 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import { 
   onAuthStateChanged, 
   signInWithPopup, 
+  signInWithCredential,
+  GoogleAuthProvider,
   signInWithEmailAndPassword, 
   createUserWithEmailAndPassword,
   signOut as firebaseSignOut,
@@ -153,6 +155,25 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       throw err;
     }
   };
+
+  // Native Google sign-in bridge for the Android app. Google blocks its OAuth page
+  // inside embedded WebViews, so the app signs in with Google natively and hands the
+  // ID token to the page. The web popup and email flows above are untouched.
+  const signInWithGoogleCredential = async (idToken: string) => {
+    const cred = GoogleAuthProvider.credential(idToken);
+    const res = await signInWithCredential(auth, cred);
+    const profile = await createOrUpdateUserProfile(res.user);
+    setUserProfile(profile);
+    setIsAuthModalOpen(false);
+    return res.user.uid;
+  };
+
+  useEffect(() => {
+    (window as any).__rahmaNativeSignIn = signInWithGoogleCredential;
+    return () => {
+      delete (window as any).__rahmaNativeSignIn;
+    };
+  }, []);
 
   const signInWithFacebook = async () => {
     try {
